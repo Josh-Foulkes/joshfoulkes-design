@@ -13,7 +13,7 @@
   <div class="im pz-in" style="position:absolute;inset:0">
     <img src="./img/img-511_269.webp" alt="" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
     <canvas class="pz-c" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .6s"></canvas>
-    <svg viewBox="0 0 790 820" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%"><path d="M394 287L245 535H265ZM394 287L300 535H320ZM394 287L357 535H377ZM394 287L411 535H432ZM394 287L467 535H488ZM394 287L523 535H543Z" fill="#fff"/></svg>
+    <svg viewBox="0 0 790 820" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%"><path d="M394.6 287L266.5 536.5L240.8 536.5ZM394.6 287L321.9 536.5L297.3 536.5ZM394.6 287L378.2 536.5L353.9 536.5ZM394.6 287L435.5 536.5L409.0 536.5ZM394.6 287L491.1 536.5L466.2 536.5ZM394.6 287L547.2 536.5L521.8 536.5Z" fill="#fff"/></svg>
   </div>
 </div>
 <script>
@@ -39,11 +39,12 @@
     c=mix(c,vec3(62.,52.,150.),smoothstep(.32,.62,d));
     return c/255.;}
   void main(){vec2 uv=gl_FragCoord.xy/r;uv.y=1.-uv.y;float a=r.x/r.y;vec2 p=vec2((uv.x-.5)*a,uv.y-.5);
-    float s=t*.05;
+    float s=t*.11;
     vec2 w=vec2(n(p*1.4+vec2(s,-s*.6)),n(p*1.4+vec2(3.1-s*.7,1.7+s)));
-    vec2 q=p+w*.12;
-    float d=dot(q,vec2(.7071,-.7071))+.035*sin(t*.32);
-    float along=abs(dot(q,vec2(.7071,.7071)));
+    vec2 q=p+w*.2;
+    float an=.7854+.07*sin(t*.23);vec2 dir=vec2(cos(an),-sin(an));
+    float d=dot(q,dir)+.07*sin(t*.42);
+    float along=abs(dot(q,vec2(-dir.y,dir.x)));
     vec3 c=st(d)*mix(1.,.72,smoothstep(.3,.72,along));
     gl_FragColor=vec4(c,1.);}`;
   const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
